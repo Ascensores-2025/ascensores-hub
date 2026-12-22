@@ -1,0 +1,202 @@
+.operations-machines .operations-compact-stat > strong {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.machines-ranking-row {
+  padding: 10px 4px;
+  font-size: 13px;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+.machines-ranking-row .preventive-location-label > strong {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.machines-ranking-row small,
+.machines-table-note {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 400;
+}
+.machines-table-note {
+  margin: -4px 0 14px;
+  line-height: 1.5;
+}
+.operations-machines .machines-state-panel > h2 { margin-bottom: 14px; }
+.machines-total {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px 12px;
+  padding: 12px 14px;
+  border: 1px solid #dce8f6;
+  border-radius: 8px;
+  background: linear-gradient(145deg, #eaf2fc, white 72%);
+}
+.machines-total > span { color: var(--text-secondary); font-size: 13px; }
+.machines-total > strong { grid-column: 2; grid-row: 1 / span 2; color: #16549a; font: 700 26px/1.2 'DM Sans', sans-serif; }
+.machines-total > small { color: var(--text-secondary); font-size: 11px; }
+.operations-machines .operations-distribution-values strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.machines-status-distribution {
+  display: grid;
+  grid-template-columns: minmax(140px, 200px) minmax(160px, 240px);
+  width: min(100%, 464px);
+  margin: 12px auto 0;
+  gap: 24px;
+  align-items: center;
+  justify-content: center;
+}
+.machines-status-pie {
+  width: 100%;
+  height: 200px;
+  min-width: 0;
+}
+.machines-status-legend {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  max-width: 240px;
+  gap: 14px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 13px;
+}
+.machines-status-legend li,
+.machines-status-legend li > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.machines-status-legend li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 20px;
+}
+.machines-status-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.machines-status-legend strong {
+  display: flex;
+  justify-content: flex-end;
+  gap: 14px;
+  min-width: 76px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.machines-status-legend small {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 400;
+}
+@container (max-width: 450px) {
+  .machines-status-distribution {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 12px;
+  }
+  .machines-status-pie {
+    max-width: 200px;
+  }
+}
+
+/* Keep empty, selected and search controls on the same baseline. */
+.operations-machines .maintenance-filter-field > span {
+  min-height: 17px;
+}
+.operations-machines .maintenance-filter-field .ant-select,
+.operations-machines .maintenance-filter-field .ant-input-affix-wrapper {
+  height: 44px;
+  min-height: 44px;
+  font-size: 13px;
+}
+.operations-machines .maintenance-filter-field .ant-input {
+  font-size: 13px;
+}
+.operations-machines .maintenance-filter-field .ant-select-selection-overflow {
+  flex-wrap: nowrap;
+}
+
+/* Three inventory summaries share one desktop row. */
+#root .operations-machines .operations-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 18px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+#root
+  .operations-machines
+  .operations-summary
+  > :is(.operations-indices, .operations-distribution) {
+  display: block;
+  min-width: 0;
+  padding: 18px;
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+#root .operations-machines .machines-status-distribution {
+  grid-template-columns: minmax(120px, 180px) minmax(150px, 240px);
+  justify-items: stretch;
+  gap: 16px;
+  width: 100%;
+  margin-top: 12px;
+}
+#root .operations-machines .machines-status-pie {
+  height: 180px;
+  max-width: 200px;
+}
+#root .operations-machines .machines-status-legend {
+  max-width: 240px;
+}
+#root .operations-machines .machines-location-distribution {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  max-width: none;
+  gap: 20px;
+}
+#root .operations-machines .machines-location-distribution .machines-status-pie {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  max-width: none;
+}
+#root .operations-machines .machines-location-distribution .machines-status-legend {
+  max-width: none;
+}
+#root .operations-machines .machines-location-distribution .machines-location-legend {
+  max-height: 160px;
+  overflow-y: auto;
+  align-content: start;
+  gap: 10px;
+  padding-right: 6px;
+}
+.machines-location-legend li {
+  min-height: 24px;
+}
+@container (max-width: 450px) {
+  #root .operations-machines .machines-status-distribution {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  #root .operations-machines .machines-location-distribution .machines-status-pie {
+    max-width: 280px;
+  }
+}
+#root .operations-machines .operations-compact-stat {
+  padding: 12px;
+}
+@container (max-width: 700px) {
+  #root .operations-machines .operations-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

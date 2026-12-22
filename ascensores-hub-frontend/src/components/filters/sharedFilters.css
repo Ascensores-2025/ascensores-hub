@@ -1,0 +1,207 @@
+/* Shared filter components own sizing; page styles only arrange their panels.
+   Root specificity keeps this contract stable across lazy-loaded page CSS. */
+:is(#root, .ant-modal) .shared-filter-scope {
+  --filter-control-height: 40px;
+  --filter-column-min: 260px;
+  --filter-control-size: 13px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+:is(#root, .ant-modal) .shared-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--filter-column-min)), 1fr));
+  align-items: end;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+:is(#root, .ant-modal) .shared-filter-grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+:is(#root, .ant-modal) .shared-filter-field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  color: var(--text-secondary);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  box-sizing: border-box;
+}
+:is(#root, .ant-modal) .shared-filter-field > .shared-filter-label {
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+:is(#root, .ant-modal) .shared-filter-control {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+}
+:is(#root, .ant-modal)
+  .shared-filter-control
+  > :is(.ant-select, .ant-picker, .ant-input-affix-wrapper, .ant-input) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: var(--filter-control-height);
+  min-height: var(--filter-control-height);
+  padding-block: 0;
+  padding-inline: 10px;
+  border-radius: 6px;
+  font-size: var(--filter-control-size);
+  font-weight: 400;
+  margin: 0;
+  align-items: center;
+}
+:is(#root, .ant-modal)
+  .shared-filter-control
+  :is(
+    .ant-select-content,
+    .ant-select-selector,
+    .ant-picker-selector,
+    .ant-picker-selection-overflow
+  ) {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: nowrap;
+  align-items: center;
+}
+:is(#root, .ant-modal)
+  .shared-filter-control
+  :is(.ant-select-content-item, .ant-picker-selection-overflow-item) {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+/* Reserve room for a second-selection counter, search input and trailing icons. */
+:is(#root, .ant-modal)
+  .shared-filter-control
+  :is(.ant-select-content-item, .ant-picker-selection-overflow-item):first-child {
+  max-width: calc(100% - 46px);
+}
+:is(#root, .ant-modal)
+  .shared-filter-control
+  :is(.ant-select-content-item, .ant-picker-selection-overflow-item)
+  > span {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+}
+:is(#root, .ant-modal)
+  .shared-filter-control
+  :is(.ant-select-suffix, .ant-picker-suffix, .ant-select-clear, .ant-picker-clear) {
+  flex-shrink: 0;
+}
+:is(#root, .ant-modal)
+  .shared-filter-control
+  :is(input, .ant-select-placeholder, .ant-picker-selection-placeholder) {
+  font-size: var(--filter-control-size);
+}
+:is(#root, .ant-modal)
+  .shared-filter-control
+  :is(.ant-select-placeholder, .ant-picker-selection-placeholder),
+:is(#root, .ant-modal) .shared-filter-control input::placeholder {
+  color: var(--text-secondary);
+}
+:is(#root, .ant-modal) .shared-filter-chip,
+:is(#root, .ant-modal) .shared-filter-control .ant-picker-selection-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  height: 24px;
+  min-height: 24px;
+  max-height: 24px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0 6px;
+  margin: 0 4px 0 0;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--surface-background);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 22px;
+  vertical-align: middle;
+  overflow: hidden;
+}
+:is(#root, .ant-modal) .shared-filter-chip-label {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+:is(#root, .ant-modal) .shared-filter-chip-remove {
+  display: inline-flex;
+  flex: 0 0 16px;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  min-height: 0;
+  width: 16px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+:is(#root, .ant-modal) .shared-filter-chip-remove:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: -1px;
+  border-radius: 2px;
+}
+:is(#root, .ant-modal) .shared-filter-chip-remove:hover {
+  color: var(--brand-primary);
+}
+:is(#root, .ant-modal) .shared-filter-grid > .ant-btn {
+  grid-column: auto;
+  align-self: end;
+  justify-self: start;
+  height: var(--filter-control-height);
+  min-height: var(--filter-control-height);
+  margin: 0;
+  font-size: var(--filter-control-size);
+}
+@media (max-width: 800px) {
+  :is(#root, .ant-modal) .shared-filter-scope {
+    --filter-control-height: 44px;
+  }
+}
+
+:is(#root, .ant-modal) .shared-filter-scope > .shared-filter-input {
+  width: 100%;
+  min-width: 0;
+  height: var(--filter-control-height);
+  min-height: var(--filter-control-height);
+  font-size: var(--filter-control-size);
+  border-radius: 6px;
+}
+
+/* Status badges retain their semantic colors inside the shared 24px chip. */
+:is(#root, .ant-modal) .shared-status-filter .shared-filter-chip-label > .status-badge {
+  display: block;
+  height: 20px;
+  line-height: 20px;
+  padding: 0 4px;
+  margin: 0;
+  border: 0;
+  font-size: inherit;
+}

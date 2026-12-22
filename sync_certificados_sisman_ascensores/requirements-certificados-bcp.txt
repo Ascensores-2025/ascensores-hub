@@ -1,0 +1,17 @@
+# Dependencias de compilación para Windows con Python 3.12.
+altgraph==0.17.5
+boto3==1.42.70
+botocore==1.42.97
+jmespath==1.1.0
+packaging==26.4
+pefile==2024.8.26
+pyinstaller==6.19.0
+pyinstaller-hooks-contrib==2026.11
+pyodbc==5.5.0
+python-dateutil==2.9.0.post0
+python-dotenv==1.2.4
+pywin32-ctypes==0.2.3
+s3transfer==0.16.1
+setuptools==84.2.1
+six==1.17.0
+urllib3==2.8.1

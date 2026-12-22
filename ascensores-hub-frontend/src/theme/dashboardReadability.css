@@ -1,0 +1,600 @@
+/* Shared analytical hierarchy. Page layout rules stay in their feature files. */
+#root {
+  --dashboard-ink: #18344e;
+  --dashboard-muted: #4d6278;
+  --dashboard-line: #dce5ee;
+  --dashboard-soft: #f5f8fb;
+}
+
+#root main:has(.resumen-page) {
+  padding-top: 20px;
+}
+#root .resumen-page {
+  gap: 20px;
+}
+#root .resumen-contexto {
+  padding: 16px 20px;
+  background: white;
+}
+#root .resumen-contexto-titulo h2 {
+  font-size: 22px;
+  margin: 4px 0;
+}
+#root .resumen-kicker {
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+#root .resumen-filtros {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 12px;
+  margin-top: 14px;
+}
+#root .resumen-contexto-pie {
+  margin-top: 12px;
+  padding-top: 10px;
+}
+#root .resumen-indicadores {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+#root .resumen-indicador {
+  padding: 16px;
+  gap: 10px;
+  border-top: 3px solid var(--indicador-color);
+  background: white;
+}
+#root .resumen-indicador.resumen-tono-azul,
+#root .resumen-panel-estado,
+#root .resumen-evolucion {
+  background: #f5f9fd;
+}
+#root .resumen-indicador-cabecera {
+  min-height: 40px;
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--dashboard-ink);
+}
+#root .resumen-indicador-cabecera svg {
+  margin-top: 2px;
+}
+#root .resumen-indicador > strong {
+  font-size: clamp(30px, 2.6vw, 40px);
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+#root .resumen-indicador-pie {
+  align-items: flex-start;
+  font-size: 12px;
+  line-height: 1.5;
+}
+#root .resumen-indicador-pie svg {
+  margin-top: 2px;
+}
+#root .resumen-graficos {
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+}
+#root .resumen-panel,
+#root .chart-card {
+  border-color: var(--dashboard-line);
+  border-radius: 12px;
+  box-shadow: 0 2px 5px rgb(24 52 78 / 3%);
+}
+#root .resumen-panel-cabecera {
+  margin-bottom: 20px;
+}
+#root .resumen-panel-cabecera h2,
+#root .chart-card-header h3 {
+  font:
+    600 17px/1.4 'DM Sans',
+    sans-serif;
+  color: var(--dashboard-ink);
+}
+#root .resumen-panel-cabecera p,
+#root .chart-card-header p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--dashboard-muted);
+}
+#root .resumen-flota {
+  grid-template-columns: minmax(120px, 1fr) minmax(140px, 1fr);
+  gap: 16px;
+}
+#root .resumen-donut {
+  height: 210px;
+}
+#root .resumen-evolucion-plot {
+  height: 290px;
+}
+#root .resumen-leyenda {
+  gap: 0;
+}
+#root .resumen-leyenda li {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--dashboard-line);
+}
+#root .resumen-leyenda li:last-child {
+  border-bottom: 0;
+}
+#root .resumen-leyenda li > span {
+  font-size: 14px;
+  color: var(--dashboard-ink);
+}
+#root .resumen-leyenda strong {
+  font-size: 22px;
+}
+#root .resumen-leyenda i {
+  width: 10px;
+  height: 10px;
+}
+#root .resumen-avance strong {
+  font-size: 28px;
+  line-height: 1.2;
+}
+#root .resumen-avance a {
+  font-size: 15px;
+}
+#root .resumen-avance p {
+  font-size: 13px;
+}
+
+/* A distinct header anchors every plot, with controls visually secondary. */
+#root .chart-card-header {
+  padding: 16px 18px 14px;
+  border-bottom: 1px solid var(--dashboard-line);
+  min-height: 76px;
+}
+#root .chart-card-header > div:first-child {
+  min-width: 0;
+}
+#root .chart-card-content {
+  padding: 18px 16px 16px;
+}
+#root .chart-card-expand.ant-btn {
+  background: var(--dashboard-soft);
+  border: 1px solid var(--dashboard-line);
+  color: var(--dashboard-muted);
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+}
+#root .chart-card-expand.ant-btn:hover {
+  background: #e7f0fb;
+  color: var(--brand-primary);
+}
+#root .chart-canvas-daily,
+#root .chart-canvas-monthly {
+  height: 230px;
+}
+#root .chart-series-legend {
+  color: var(--dashboard-ink);
+  flex-wrap: wrap;
+  gap: 10px 18px;
+}
+#root .category-donut-chart {
+  grid-template-columns: minmax(125px, 0.9fr) minmax(130px, 1.1fr);
+  gap: 16px;
+}
+#root .chart-donut-plot {
+  height: 190px;
+}
+#root .chart-donut-total strong {
+  font-size: 34px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+#root .chart-category-legend {
+  gap: 0;
+}
+#root .chart-category-legend li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--dashboard-line);
+  align-items: flex-start;
+  color: var(--dashboard-ink);
+}
+#root .chart-category-legend li:last-child {
+  border-bottom: 0;
+}
+#root .chart-category-legend i {
+  width: 10px;
+  height: 10px;
+  flex-basis: 10px;
+  margin-top: 5px;
+}
+#root .chart-category-legend span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#root .chart-category-legend strong {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* KPIs form one reading band; time series and categories follow below. */
+#root .emergency-dashboard {
+  gap: 20px;
+  container-type: inline-size;
+}
+#root .emergency-top-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+#root .emergency-kpis {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+#root .emergency-kpi {
+  padding: 16px;
+  gap: 8px;
+  border: 1px solid var(--dashboard-line);
+  border-top: 3px solid var(--brand-primary);
+  border-radius: 10px;
+  background: white;
+}
+#root .emergency-kpi > span {
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--dashboard-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+#root .emergency-kpi strong {
+  font:
+    600 clamp(24px, 2.7vw, 38px)/1.2 'DM Sans',
+    sans-serif;
+  letter-spacing: -0.8px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#root .emergency-kpi small {
+  font-size: 13px;
+  line-height: 1.5;
+}
+#root .emergency-kpi-alert {
+  border-top-color: var(--status-parado);
+  background: #fff7f5;
+}
+#root .emergency-kpi-alert > span {
+  color: #9b3028;
+}
+#root .emergency-chart-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+#root .emergency-chart-grid > .chart-card:last-child {
+  grid-column: auto;
+}
+#root .emergency-chart-total {
+  padding: 6px 10px;
+  background: var(--dashboard-soft);
+  border-radius: 6px;
+  font-size: 12px;
+}
+#root .emergency-chart-total b {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+#root .emergency-activity-label > span:first-child {
+  color: var(--dashboard-ink);
+  font-weight: 600;
+}
+#root .emergency-context {
+  position: sticky;
+  top: 8px;
+  z-index: 20;
+  box-shadow: 0 4px 12px rgb(25 48 80 / 8%);
+  background: var(--dashboard-soft);
+}
+#root .emergency-context .emergency-category-filters.shared-filter-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+/* Keep equipment filters in a single band, including on narrow screens. */
+#root :is(.emergency-context-row, .maintenance-filter-row).shared-filter-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: thin;
+}
+#root :is(.emergency-context-row, .maintenance-filter-row) > .shared-filter-field {
+  flex: 1 0 140px;
+  width: 0;
+}
+#root .emergency-context-row > .emergency-filter-year {
+  flex: 0.7 0 105px;
+}
+#root .emergency-context-row > .emergency-filter-month {
+  flex: 0.9 0 125px;
+}
+#root .emergency-context-row > .emergency-filter-client {
+  flex: 1 0 110px;
+}
+#root .emergency-context-row > .emergency-filter-locacion {
+  flex: 1.6 0 150px;
+}
+#root .emergency-context-row > .emergency-filter-machine {
+  flex: 0.7 0 105px;
+}
+#root .emergency-context-row > .emergency-filter-estadoOperativo {
+  flex: 0.8 0 135px;
+}
+#root .emergency-context-row .shared-filter-field {
+  flex-direction: column;
+  align-items: stretch;
+}
+#root .emergency-context-row .shared-filter-label {
+  align-self: flex-start;
+}
+#root .emergency-context-row .emergency-filter :is(.ant-select, .ant-picker) {
+  max-width: 100%;
+  width: 100%;
+}
+#root .emergency-context-row > .emergency-reset {
+  position: static;
+  flex: 0 0 40px;
+  width: 40px;
+  padding-inline: 0;
+  margin: 0;
+  box-shadow: none;
+}
+#root .emergency-reset-label {
+  display: none;
+}
+#root
+  .emergency-context-row
+  :is(.emergency-filter-year, .emergency-filter-month)
+  .ant-picker-selection-overflow-item:first-child {
+  max-width: 100%;
+}
+#root .maintenance-filter-row > .shared-status-filter {
+  flex: 0.7 0 120px;
+}
+#root .maintenance-filter-row > .shared-filter-field:has(input[placeholder*='ubicación']),
+#root .maintenance-filter-row > .shared-filter-field:has(input[placeholder*='trabajo']) {
+  flex: 1.3 0 155px;
+}
+#root .maintenance-filter-row > .ant-btn {
+  flex: 0 0 auto;
+  align-self: flex-end;
+}
+#root .maintenance-filter-panel {
+  position: sticky;
+  top: 8px;
+  z-index: 20;
+  background: white;
+  box-shadow: 0 4px 12px rgb(25 48 80 / 8%);
+}
+#root .maintenance-filter-content[hidden] {
+  display: none;
+}
+#root .resumen-equipo-celda {
+  justify-items: start;
+  text-align: left;
+}
+#root .resumen-equipo-celda .compact-machine-link.ant-btn {
+  justify-content: flex-start;
+  text-align: left;
+  width: auto;
+}
+
+/* Consistent figure typography across maintenance dashboards. */
+#root .operations-compact-stat {
+  padding: 16px;
+  gap: 8px;
+}
+#root .operations-compact-stat > span,
+#root .corrective-metric-heading {
+  color: var(--dashboard-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+#root .operations-compact-stat > strong {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 34px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+#root .corrective-metric > strong {
+  font-size: clamp(22px, 2vw, 32px);
+}
+#root .operations-compact-stat > small {
+  font-size: 13px;
+  line-height: 1.5;
+}
+#root .operations-summary h2 {
+  font:
+    600 17px/1.4 'DM Sans',
+    sans-serif;
+}
+#root .maintenance-indicators-panel h2 {
+  margin: 0;
+  font: 600 17px/1.4 'DM Sans', sans-serif;
+}
+#root .operations-compact-stat.maintenance-metric {
+  padding: 11px 12px;
+  gap: 6px;
+}
+#root .maintenance-metric > strong {
+  font-size: 27px;
+  line-height: 1.2;
+}
+#root .maintenance-metric > small {
+  font-size: 12px;
+  line-height: 1.35;
+}
+#root .maintenance-overview-chart .chart-card-header {
+  flex-wrap: nowrap;
+  padding: 12px 14px;
+}
+#root .maintenance-overview-chart .chart-card-header h3 {
+  margin: 0;
+}
+#root .maintenance-overview-chart .chart-card-content {
+  padding: 12px;
+}
+#root .operations-stacked-track {
+  height: 16px;
+}
+
+@container (max-width: 759px) {
+  #root .resumen-indicadores {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #root .resumen-graficos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #root .resumen-filtros {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #root .emergency-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #root .emergency-chart-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #root .emergency-chart-grid > .chart-card:last-child {
+    grid-column: auto;
+  }
+  #root .emergency-context .emergency-category-filters.shared-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width: 450px) {
+  #root .resumen-filtros {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #root .resumen-indicador {
+    padding: 14px;
+  }
+  #root .resumen-indicador > strong {
+    font-size: 30px;
+  }
+  #root .resumen-flota {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #root .chart-card-header {
+    flex-wrap: wrap;
+  }
+  #root .chart-card-header-actions {
+    margin-left: auto;
+  }
+  #root .category-donut-chart {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #root .chart-category-legend {
+    padding: 0 6px;
+  }
+  #root .emergency-kpi {
+    padding: 14px;
+  }
+  #root .emergency-kpi strong {
+    font-size: 27px;
+  }
+  #root .emergency-context .emergency-category-filters.shared-filter-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  #root .chart-card-expand.ant-btn {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+  }
+  #root .resumen-page,
+  #root .emergency-dashboard {
+    gap: 16px;
+  }
+}
+
+/* El fondo distingue el contexto general de los gráficos filtrados por período. */
+#root .chart-period-independent {
+  background: var(--dashboard-soft, #f5f9fd);
+}
+
+/* Los indicadores del período forman un bloque; el inventario actual queda aparte. */
+#root .emergency-kpis {
+  gap: 0;
+}
+#root .emergency-kpis > .emergency-kpi:nth-child(-n + 3) {
+  border-radius: 0;
+}
+#root .emergency-kpis > .emergency-kpi:first-child {
+  border-radius: 10px 0 0 10px;
+}
+#root .emergency-kpis > .emergency-kpi:nth-child(2),
+#root .emergency-kpis > .emergency-kpi:nth-child(3) {
+  border-left: 0;
+}
+#root .emergency-kpis > .emergency-kpi:nth-child(3) {
+  border-radius: 0 10px 10px 0;
+}
+#root .emergency-kpis > .emergency-kpi-alert {
+  margin-left: 24px;
+  background: var(--dashboard-soft, #f5f9fd);
+  border-top-color: var(--dashboard-line);
+}
+@media (max-width: 1000px) {
+  #root .emergency-kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 20px;
+  }
+  #root .emergency-kpis > .emergency-kpi-alert {
+    grid-column: 1 / -1;
+    margin-left: 0;
+  }
+}
+@media (max-width: 600px) {
+  #root .emergency-kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #root .emergency-kpis > .emergency-kpi:nth-child(-n + 3) {
+    border: 1px solid var(--dashboard-line);
+    border-top: 3px solid var(--brand-primary);
+    border-radius: 10px;
+  }
+}
+
+/* Agrupa la actividad del período y separa el inventario actual. */
+#root .resumen-indicadores {
+  gap: 0;
+}
+#root .resumen-indicadores > .resumen-indicador:first-child {
+  margin-right: 24px;
+  background: var(--dashboard-soft, #f5f9fd);
+}
+#root .resumen-indicadores > .resumen-indicador:nth-child(n + 2) {
+  border-radius: 0;
+  background: white;
+}
+#root .resumen-indicadores > .resumen-indicador:nth-child(2) {
+  border-radius: 10px 0 0 10px;
+}
+#root .resumen-indicadores > .resumen-indicador:nth-child(n + 3) {
+  border-left: 0;
+}
+#root .resumen-indicadores > .resumen-indicador:last-child {
+  border-radius: 0 10px 10px 0;
+}
+@media (max-width: 1000px) {
+  #root .resumen-indicadores {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 20px;
+  }
+  #root .resumen-indicadores > .resumen-indicador:first-child {
+    grid-column: 1 / -1;
+    margin-right: 0;
+  }
+}
+@media (max-width: 600px) {
+  #root .resumen-indicadores {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #root .resumen-indicadores > .resumen-indicador:nth-child(n + 2) {
+    border: 1px solid var(--dashboard-line);
+    border-radius: 10px;
+  }
+}

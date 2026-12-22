@@ -1,0 +1,33 @@
+.expandable-text {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  min-width: 0;
+}
+
+.expandable-text-content {
+  display: block;
+  max-height: calc(1.6em * var(--expandable-text-lines, 3));
+  overflow: hidden;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  transition: max-height 220ms ease;
+}
+
+.expandable-text-content.is-expanded {
+  max-height: 1000px;
+}
+
+.expandable-text-toggle.ant-btn {
+  min-height: 28px;
+  height: auto;
+  padding: 0 2px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .expandable-text-content {
+    transition-duration: 0.01ms;
+  }
+}

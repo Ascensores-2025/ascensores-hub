@@ -1,0 +1,17 @@
+.shared-period-picker.ant-picker {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.shared-period-popup .ant-picker-footer-extra {
+  max-width: 300px;
+  white-space: normal;
+  line-height: 1.5;
+  padding-block: 8px;
+}
+.shared-month-only-popup .ant-picker-header {
+  display: none;
+}
+.emergency-context .shared-period-picker.ant-picker {
+  min-height: 36px;
+}

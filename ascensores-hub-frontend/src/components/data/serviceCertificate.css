@@ -1,0 +1,31 @@
+.service-certificate-dialog {
+  top: 24px;
+}
+.service-certificate-pdf {
+  display: block;
+  width: 100%;
+  height: min(68dvh, 800px);
+  min-height: 240px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-secondary, #f3f4f6);
+}
+.service-certificate-note {
+  margin: 0 0 12px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+.service-certificate-loading {
+  padding: 64px 0;
+  text-align: center;
+}
+@media (max-width: 575px) {
+  .service-certificate-dialog .ant-modal-footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .service-certificate-dialog .ant-modal-footer > .ant-btn {
+    margin-inline-start: 0;
+  }
+}

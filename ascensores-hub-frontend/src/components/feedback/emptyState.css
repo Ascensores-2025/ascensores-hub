@@ -1,0 +1,39 @@
+.portal-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 180px;
+  padding: 24px 16px;
+  white-space: normal;
+  text-align: center;
+  font:
+    400 13px/1.5 'DM Sans',
+    sans-serif;
+  color: var(--text-secondary, #60758a);
+}
+.portal-empty-state strong {
+  color: var(--text-primary, #23394f);
+  font-size: 14px;
+  font-weight: 600;
+}
+.portal-empty-state p {
+  max-width: 360px;
+  margin: 0;
+}
+.portal-empty-state-icon {
+  color: #7b94ad;
+  margin-bottom: 4px;
+  flex-shrink: 0;
+}
+.portal-empty-state-icon-success {
+  color: #15803d;
+}
+.portal-empty-state-chart {
+  min-height: 210px;
+}
+.portal-empty-state-compact {
+  min-height: 112px;
+  padding: 12px;
+}

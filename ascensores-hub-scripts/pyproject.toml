@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ascensores-hub-scripts"
+version = "0.1.0"
+description = "Scripts operativos de Ascensores Hub"
+requires-python = ">=3.12"
+dependencies = [
+    "psycopg[binary]>=3.2,<4",
+    "python-dotenv>=1,<2",
+    "pyodbc>=5,<6",
+    "SQLAlchemy>=2.0,<3",
+]
+
+[tool.setuptools.packages.find]
+include = ["ascensores_hub_scripts*"]
+namespaces = false

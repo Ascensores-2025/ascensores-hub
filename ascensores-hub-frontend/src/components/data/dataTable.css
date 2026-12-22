@@ -1,0 +1,85 @@
+.data-table-filter-dropdown {
+  display: grid;
+  width: 290px;
+  max-width: min(290px, calc(100vw - 32px));
+  gap: 10px;
+  padding: 12px;
+}
+
+.data-table-filter-dropdown .ant-input-affix-wrapper {
+  min-height: 36px;
+}
+
+.data-table-filter-dropdown .ant-space {
+  justify-content: flex-end;
+}
+
+@media (max-width: 600px) {
+  .data-table-filter-dropdown {
+    width: min(290px, calc(100vw - 32px));
+  }
+}
+
+.compact-detail-panel .ant-table,
+.compact-table-typography .ant-table {
+  font-size: 13px;
+}
+.compact-detail-panel .data-table .ant-table-thead > tr > th,
+.compact-table-typography .ant-table-thead > tr > th {
+  font-size: 12px;
+}
+.compact-detail-panel .data-table .ant-table-tbody > tr > td,
+.compact-table-typography .ant-table-tbody > tr > td {
+  font-size: 13px;
+}
+.compact-detail-panel .data-table .ant-table-tbody > tr > td {
+  padding: 12px 10px;
+}
+.compact-detail-panel .compact-machine-link.ant-btn {
+  padding: 0;
+  height: auto;
+  min-height: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.compact-detail-panel .ant-btn:not(.compact-machine-link) {
+  font-size: 13px;
+  height: 36px;
+  min-height: 36px;
+  padding-inline: 12px;
+}
+.compact-detail-panel .ant-select {
+  font-size: 13px;
+}
+@media (max-width: 800px) {
+  .compact-detail-panel .ant-btn:not(.compact-machine-link) {
+    height: 44px;
+    min-height: 44px;
+  }
+}
+
+/* Row selection mirrors the related chart categories without filtering data. */
+.data-table .ant-table-tbody > tr.data-table-selectable-row {
+  cursor: pointer;
+}
+#root .data-table .ant-table-tbody > tr.data-table-selectable-row.is-selected > td {
+  background: #e1efff;
+}
+.data-table-selectable-row.is-selected > td:first-child {
+  box-shadow: inset 3px 0 0 #16549a;
+}
+.data-table-selectable-row:focus-visible {
+  outline: 2px solid #16549a;
+  outline-offset: -2px;
+}
+
+.data-table-selectable-row > td {
+  transition:
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .data-table-selectable-row > td {
+    transition: background-color 120ms linear !important;
+  }
+}

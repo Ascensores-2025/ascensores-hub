@@ -1,0 +1,276 @@
+.maintenance-loading,
+.maintenance-loading-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+}
+.maintenance-loading {
+  container-type: inline-size;
+}
+.maintenance-loading-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.maintenance-loading-panel {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 16px;
+  min-width: 0;
+  background: white;
+  border: 1px solid var(--border-color, #d9e4ef);
+  border-radius: 8px;
+}
+.maintenance-loading .ant-skeleton {
+  min-width: 0;
+  max-width: 100%;
+}
+.maintenance-loading .ant-skeleton-input {
+  max-width: 100%;
+  vertical-align: top;
+}
+.maintenance-loading-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.maintenance-loading-heading > .ant-skeleton {
+  width: auto;
+}
+.maintenance-loading-heading > .ant-skeleton:first-child {
+  flex: 1;
+}
+.maintenance-loading-filters {
+  padding: 12px 16px;
+  gap: 8px;
+}
+.maintenance-loading-filters .maintenance-loading-heading {
+  min-height: 40px;
+}
+.maintenance-loading-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  align-items: end;
+  gap: 10px 12px;
+}
+.maintenance-loading-fields > div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.maintenance-loading-fields .maintenance-loading-reset {
+  height: 40px;
+  align-content: center;
+}
+.maintenance-loading-tabs {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 58px;
+}
+.maintenance-loading-tabs > .ant-skeleton {
+  width: auto;
+  flex: 0 0 auto;
+}
+.maintenance-loading-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.maintenance-loading-corrective .maintenance-loading-overview {
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: start;
+}
+.maintenance-loading-corrective .maintenance-loading-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.maintenance-loading-corrective .maintenance-loading-metrics > div {
+  min-height: 42px;
+  padding: 0;
+  gap: 4px;
+  border: 0;
+}
+.maintenance-loading-corrective .maintenance-loading-metrics > div > :nth-child(2) {
+  max-height: 20px;
+  overflow: hidden;
+}
+.maintenance-loading-corrective .maintenance-loading-metrics > div > :nth-child(3) {
+  display: none;
+}
+.maintenance-loading-corrective .maintenance-loading-plot {
+  height: 240px;
+}
+.maintenance-loading-preventive .maintenance-loading-overview {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+}
+.maintenance-loading-preventive .maintenance-loading-summary {
+  padding: 18px;
+}
+.maintenance-loading-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.maintenance-loading-metrics > div {
+  display: grid;
+  align-content: center;
+  gap: 10px;
+  min-height: 112px;
+  padding: 12px;
+  min-width: 0;
+  border: 1px solid var(--border-color, #d9e4ef);
+  border-radius: 8px;
+}
+.maintenance-loading-monthly {
+  height: 100%;
+}
+.maintenance-loading-plot {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  height: 300px;
+  padding: 0 12px 24px;
+  border-bottom: 1px solid var(--border-color, #d9e4ef);
+}
+.maintenance-loading-plot > div {
+  flex: 1;
+  min-width: 0;
+}
+.maintenance-loading-inventory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.maintenance-loading-distribution-panel {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+}
+.maintenance-loading-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color, #d9e4ef);
+  border-radius: 8px;
+}
+.maintenance-loading-total > .ant-skeleton:first-child {
+  flex: 1;
+}
+.maintenance-loading-total > .ant-skeleton:last-child {
+  width: auto;
+}
+.maintenance-loading-distribution {
+  display: grid;
+  grid-template-columns: minmax(0, 180px) minmax(0, 240px);
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 200px;
+}
+.maintenance-loading-distribution .ant-skeleton-avatar {
+  max-width: 100%;
+}
+.maintenance-loading-legend {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+.maintenance-loading-table-scroll {
+  overflow-x: auto;
+  min-width: 0;
+}
+.maintenance-loading-table > div {
+  display: grid;
+  align-items: center;
+  gap: 16px;
+  height: 56px;
+  border-bottom: 1px solid var(--border-color, #d9e4ef);
+}
+.maintenance-loading-table > div:first-child {
+  height: 40px;
+}
+.maintenance-loading-pagination {
+  display: flex;
+  justify-content: end;
+}
+.maintenance-loading-pagination > .ant-skeleton {
+  width: auto;
+}
+@container (max-width: 1050px) {
+  .maintenance-loading-fields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .maintenance-loading-reset {
+    grid-column: -2 / -1;
+  }
+}
+@container (max-width: 970px) {
+  .maintenance-loading-corrective .maintenance-loading-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (max-width: 520px) {
+  .maintenance-loading-corrective .maintenance-loading-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container (max-width: 700px) {
+  .maintenance-loading-preventive .maintenance-loading-overview,
+  .maintenance-loading-inventory {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (max-width: 650px) {
+  .maintenance-loading-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container (max-width: 480px) {
+  .maintenance-loading-corrective .maintenance-loading-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (max-width: 450px) {
+  .maintenance-loading-distribution {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+  .maintenance-loading-legend {
+    width: min(100%, 240px);
+  }
+}
+@container (max-width: 350px) {
+  .maintenance-loading-fields,
+  .maintenance-loading-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 800px) {
+  .maintenance-loading-filters {
+    padding: 12px;
+  }
+  .maintenance-loading-fields > div > .ant-skeleton:last-child .ant-skeleton-input {
+    height: 44px !important;
+  }
+  .maintenance-loading-fields .maintenance-loading-reset .ant-skeleton-input {
+    height: 14px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .maintenance-loading *,
+  .maintenance-loading *::before,
+  .maintenance-loading *::after {
+    animation: none !important;
+  }
+}

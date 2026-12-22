@@ -1,0 +1,24 @@
+{$PORTAL_HOST} {
+	root * {$PORTAL_DIST}
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy same-origin
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; frame-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		-Server
+	}
+	handle /api/* {
+		reverse_proxy {$PORTAL_API_UPSTREAM:127.0.0.1:8000} {
+			header_down -Server
+		}
+	}
+	handle {
+		route {
+			try_files {path} /index.html
+			@index path /index.html
+			header @index Cache-Control "no-store"
+			file_server
+		}
+	}
+}

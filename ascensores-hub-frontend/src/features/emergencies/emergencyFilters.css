@@ -1,0 +1,185 @@
+/* Shared filter layout: labels stay visible and controls reflow before shrinking. */
+.emergency-dashboard .emergency-dashboard-title {
+  font:
+    600 clamp(19px, 1.5vw, 23px)/1.35 'DM Sans',
+    sans-serif;
+  text-wrap: balance;
+  margin: 0;
+}
+.emergency-dashboard .emergency-context {
+  padding: 12px 16px;
+  gap: 8px;
+}
+.emergency-dashboard .emergency-context-header {
+  gap: 12px;
+  align-items: center;
+}
+.emergency-dashboard .emergency-context-header h2 {
+  font:
+    600 13px/1.4 'DM Sans',
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.emergency-dashboard .emergency-context-content {
+  gap: 12px;
+  overflow: visible;
+  max-height: none;
+}
+.emergency-dashboard .emergency-context-content[hidden] {
+  display: none;
+}
+.emergency-dashboard .emergency-context-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px 12px;
+  align-items: end;
+  overflow: visible;
+  padding: 0;
+}
+.emergency-dashboard .emergency-context .emergency-filter {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+}
+.emergency-dashboard .emergency-context .emergency-filter > span {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: normal;
+  color: var(--text-secondary);
+}
+.emergency-dashboard .emergency-context .emergency-filter .ant-select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  flex: none;
+  height: 36px;
+  min-height: 36px;
+  font-size: 13px;
+}
+.emergency-dashboard .emergency-context .ant-btn {
+  min-height: 36px;
+  height: 36px;
+  font-size: 13px;
+}
+.emergency-dashboard .emergency-context .emergency-reset.ant-btn {
+  position: static;
+  justify-self: end;
+  align-self: end;
+  width: auto;
+  margin: 0;
+  padding-inline: 8px;
+  box-shadow: none;
+}
+.emergency-dashboard .emergency-reset-label {
+  display: inline;
+}
+.emergency-dashboard .emergency-context .emergency-category-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
+  align-items: end;
+}
+.emergency-dashboard .emergency-category-filters > span {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: none;
+  color: var(--text-secondary);
+}
+.emergency-dashboard .emergency-context .day-picker {
+  padding: 0;
+  grid-template-columns: 165px minmax(0, 1fr);
+  gap: 12px;
+}
+.emergency-filter-popup {
+  min-width: 200px;
+  max-width: calc(100vw - 32px);
+}
+.emergency-filter-popup .ant-select-item-option-content {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@container (max-width: 1050px) {
+  .emergency-dashboard .emergency-context-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .emergency-dashboard .emergency-context .emergency-reset.ant-btn {
+    grid-column: -2 / -1;
+  }
+}
+@container (max-width: 650px) {
+  .emergency-dashboard .emergency-context-row,
+  .emergency-dashboard .emergency-context .emergency-category-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .emergency-dashboard .emergency-context .day-picker {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .emergency-dashboard .emergency-context .day-picker-toolbar {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+@media (max-width: 800px) {
+  .emergency-dashboard .emergency-context {
+    position: static;
+    padding: 12px;
+  }
+  .emergency-dashboard .emergency-context .emergency-filter .ant-select,
+  .emergency-dashboard .emergency-context .ant-btn {
+    min-height: 44px;
+    height: 44px;
+  }
+  .emergency-dashboard .emergency-context .day-picker-day {
+    min-height: 52px;
+  }
+}
+@container (max-width: 260px) {
+  .emergency-dashboard .emergency-context-row,
+  .emergency-dashboard .emergency-context .emergency-category-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .emergency-dashboard .emergency-context .emergency-reset.ant-btn {
+    grid-column: auto;
+  }
+}
+
+.emergency-dashboard .emergency-context .emergency-filter .ant-select-multiple {
+  height: auto;
+  min-height: 36px;
+}
+.emergency-dashboard .emergency-context .ant-select-selection-overflow {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.emergency-dashboard .emergency-context .day-picker-toolbar > strong {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 800px) {
+  .emergency-dashboard .emergency-context .emergency-filter .ant-select-multiple {
+    min-height: 44px;
+  }
+}
+
+.emergency-dashboard .emergency-context .ant-select-placeholder {
+  color: var(--text-secondary);
+}
+.emergency-dashboard .emergency-context .ant-select-selection-placeholder {
+  color: var(--text-secondary);
+}
+.emergency-dashboard .emergency-activity-label > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.emergency-dashboard .emergency-context,
+.emergency-dashboard .emergency-context.is-collapsed {
+  box-shadow: 0 4px 12px rgb(25 48 80 / 8%);
+}
